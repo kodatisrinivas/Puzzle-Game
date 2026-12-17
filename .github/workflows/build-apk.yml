@@ -22,13 +22,16 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Build Android APK
+      - name: Build Android APK with Custom Icon
         run: |
           mkdir web && cp index.html web/
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install -D @capacitor/assets
           npx cap init "Word Puzzle" "com.kodati.wordpuzzle" --web-dir=web
           npx cap add android
+          mkdir -p assets && cp icon.png assets/icon.png
+          npx @capacitor/assets generate --android
           npx cap copy android
           cd android && chmod +x gradlew && ./gradlew assembleDebug
 
